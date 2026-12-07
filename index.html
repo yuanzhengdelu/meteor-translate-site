@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meteor Translate — Fast, Accurate Web Translator</title>
+<meta name="description" content="Fast, accurate browser translation with sentence merging, bilingual view, smart site protection, local AI support, and optional cloud AI polish passes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="brand-dot"></span><span data-i="brand">Meteor Translate</span></a>
+    <div class="nav-links">
+      <a href="#features" data-i="navFeatures">Features</a>
+      <a href="#pricing" data-i="navPricing">Pricing</a>
+      <a href="privacy.html" data-i="navPrivacy">Privacy</a>
+      <select id="langSel" class="lang-sel" aria-label="Language">
+        <option value="en">English</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i="heroTitle">Read Any Web Page Naturally, Without Breaking Layouts</h1>
+    <p data-i="heroDesc">Sentence-level accurate translation, bilingual reading, smart protection for interactive web apps, local model support, and optional one-time AI Polish passes — zero account registration required.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#pricing" data-i="ctaPricing">View AI Passes</a>
+      <a class="btn" id="tipHero" href="https://ko-fi.com/eugeniapatton" target="_blank" rel="noopener" data-i="ctaTip">Support Developer</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 data-i="featHeading">Built for Daily Reading</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3 data-i="f1Title">Three Speed Modes</h3>
+        <p data-i="f1Desc">Choose Accurate (sentence-merged, per-site isolation), Fast, or Turbo mode. Prefetches while pages load and renders once layouts settle.</p>
+      </div>
+      <div class="card">
+        <h3 data-i="f2Title">Zero Layout Disruption</h3>
+        <p data-i="f2Desc">Automatically skips code blocks, icon fonts, hidden overlays, and live input editors so modern web apps stay responsive and intact.</p>
+      </div>
+      <div class="card">
+        <h3 data-i="f3Title">Bilingual, Glossary & Local AI</h3>
+        <p data-i="f3Desc">Switch between replace and bilingual view, import/export custom glossaries, connect local OpenAI-compatible models, or enable high-speed AI Polish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 data-i="priceHeading">Simple Pricing — No Auto-Renewal</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3 data-i="pFreeTitle">Free Forever</h3>
+        <div class="price" data-i="pFreePrice">$0</div>
+        <ul class="list">
+          <li data-i="pFree1">Full web translation (10 languages, 3 speed modes)</li>
+          <li data-i="pFree2">Bilingual view, custom rules & glossary import/export</li>
+          <li data-i="pFree3">Local OpenAI models & bring-your-own API key</li>
+          <li data-i="pFree4">10 free built-in AI Polish runs every day</li>
+        </ul>
+        <a class="btn" href="#how" data-i="pFreeBtn">Included in Extension</a>
+      </div>
+
+      <div class="card featured">
+        <h3 data-i="pMonthTitle">AI Polish · Monthly Pass</h3>
+        <div class="price" id="priceMonth">$3.99 <small data-i="oneTime">one-time</small></div>
+        <ul class="list">
+          <li data-i="pMonth1">1,000 high-speed AI Polish batches</li>
+          <li data-i="pMonth2">Valid for 30 days from first activation</li>
+          <li data-i="pMonth3">No account required, instant license key delivery</li>
+          <li data-i="pMonth4">No recurring subscription or surprise charges</li>
+        </ul>
+        <a class="btn primary" id="buyMonthBtn" href="#" target="_blank" rel="noopener" data-i="buyBtn">Get Monthly Key</a>
+      </div>
+
+      <div class="card">
+        <h3 data-i="pYearTitle">AI Polish · Yearly Pass</h3>
+        <div class="price" id="priceYear">$34.99 <small data-i="oneTime">one-time</small></div>
+        <ul class="list">
+          <li data-i="pYear1">10,000 high-speed AI Polish batches</li>
+          <li data-i="pYear2">Valid for 365 days from first activation</li>
+          <li data-i="pYear3">No account required, instant license key delivery</li>
+          <li data-i="pYear4">Best value for heavy readers & researchers</li>
+        </ul>
+        <a class="btn primary" id="buyYearBtn" href="#" target="_blank" rel="noopener" data-i="buyYearBtn">Get Yearly Key</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 data-i="howHeading">How Activation Works</h2>
+    <div class="steps">
+      <div class="card"><span class="step-num">1</span><h3 data-i="s1Title">Choose a Pass</h3><p data-i="s1Desc">Complete one-time checkout. Your license key is delivered immediately on screen and via receipt.</p></div>
+      <div class="card"><span class="step-num">2</span><h3 data-i="s2Title">Paste in Extension</h3><p data-i="s2Desc">Open Meteor Translate → Engine → Meteor AI, paste your license key, and click Activate.</p></div>
+      <div class="card"><span class="step-num">3</span><h3 data-i="s3Title">Start Reading</h3><p data-i="s3Desc">Quota activates immediately on first use. Validity starts when you activate, not when you buy.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Meteor Translate · Support: <a href="mailto:eugeniapatton24@gmail.com">eugeniapatton24@gmail.com</a></div>
+    <div class="foot-links">
+      <a href="privacy.html" data-i="navPrivacy">Privacy Policy</a>
+      <a href="terms.html" data-i="navTerms">Terms & AUP</a>
+      <a href="refund.html" data-i="navRefund">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 支付直链配置：Creem.io 建好两个 One-time License Key 商品后，将结账链接填入下方两项即可
+const CHECKOUT = {
+  cnMonth: 'https://shop.jikedongfeng.cn/p/meteor-translate?plan=ai_month',
+  cnYear:  'https://shop.jikedongfeng.cn/p/meteor-translate?plan=ai_year',
+  cnTip:   'https://shop.jikedongfeng.cn/p/meteor-tip',
+  creemMonth: 'https://www.creem.io/', // 替换为 Creem 月卡结账链接
+  creemYear:  'https://www.creem.io/', // 替换为 Creem 年卡结账链接
+  kofi:    'https://ko-fi.com/eugeniapatton',
+};
+
+const T = {
+  en: {
+    brand: 'Meteor Translate', navFeatures: 'Features', navPricing: 'Pricing', navPrivacy: 'Privacy', navTerms: 'Terms & AUP', navRefund: 'Refund Policy',
+    heroTitle: 'Read Any Web Page Naturally, Without Breaking Layouts',
+    heroDesc: 'Sentence-level accurate translation, bilingual reading, smart protection for interactive web apps, local model support, and optional one-time AI Polish passes — zero account registration required.',
+    ctaPricing: 'View AI Passes', ctaTip: 'Support on Ko-fi', featHeading: 'Built for Daily Reading',
+    f1Title: 'Three Speed Modes', f1Desc: 'Choose Accurate (sentence-merged, per-site isolation), Fast, or Turbo mode. Prefetches while pages load and renders once layouts settle.',
+    f2Title: 'Zero Layout Disruption', f2Desc: 'Automatically skips code blocks, icon fonts, hidden overlays, and live input editors so modern web apps stay responsive and intact.',
+    f3Title: 'Bilingual, Glossary & Local AI', f3Desc: 'Switch between replace and bilingual view, import/export custom glossaries, connect local OpenAI-compatible models, or enable high-speed AI Polish.',
+    priceHeading: 'Simple Pricing — No Auto-Renewal', pFreeTitle: 'Free Forever', pFreePrice: '$0',
+    pFree1: 'Full web translation (10 languages, 3 speed modes)', pFree2: 'Bilingual view, custom rules & glossary import/export',
+    pFree3: 'Local OpenAI models & bring-your-own API key', pFree4: '10 free built-in AI Polish runs every day', pFreeBtn: 'Included in Extension',
+    pMonthTitle: 'AI Polish · Monthly Pass', oneTime: 'one-time', pMonth1: '1,000 high-speed AI Polish batches',
+    pMonth2: 'Valid for 30 days from first activation', pMonth3: 'No account required, instant license key delivery', pMonth4: 'No recurring subscription or surprise charges', buyBtn: 'Get Monthly Key',
+    pYearTitle: 'AI Polish · Yearly Pass', pYear1: '10,000 high-speed AI Polish batches', pYear2: 'Valid for 365 days from first activation',
+    pYear3: 'No account required, instant license key delivery', pYear4: 'Best value for heavy readers & researchers', buyYearBtn: 'Get Yearly Key',
+    howHeading: 'How Activation Works', s1Title: 'Choose a Pass', s1Desc: 'Complete one-time checkout. Your license key is delivered immediately on screen and via receipt.',
+    s2Title: 'Paste in Extension', s2Desc: 'Open Meteor Translate → Engine → Meteor AI, paste your license key, and click Activate.',
+    s3Title: 'Start Reading', s3Desc: 'Quota activates immediately. Validity starts when you activate, not when you purchase.',
+    priceM: '$3.99', priceY: '$34.99',
+  },
+  'zh-CN': {
+    brand: '流星翻译', navFeatures: '核心特性', navPricing: 'AI 畅享卡', navPrivacy: '隐私政策', navTerms: '服务条款', navRefund: '退款政策',
+    heroTitle: '快如流星的网页翻译，绝不破坏页面排版',
+    heroDesc: '整句合块精准翻译、双语对照、响应式网站智能保护、本地自定义模型直译，所有核心工具永久免费；另提供免折腾的高速 AI 精修月卡/年卡，无需注册账号。',
+    ctaPricing: '查看 AI 畅享卡', ctaTip: '请作者喝杯咖啡', featHeading: '为高频外文阅读打造',
+    f1Title: '精准 / 极速 / 超极速三档', f1Desc: '默认整句合块 + 本站隔离不串味；加载期静默预热、页面稳定后 0ms 瞬时上屏。',
+    f2Title: '通用页面安全防护', f2Desc: '自动避开代码块、图标字体、隐藏无障碍浮层与交互输入区，绝不干扰现代 Web 应用正常运行。',
+    f3Title: '双语、术语与本地模型全免费', f3Desc: '支持替换/双语对照、自定义术语 JSON/CSV 导入导出、接入局域网/本地 OpenAI 兼容模型与自带 API Key。',
+    priceHeading: '透明定价 · 绝不自动续费', pFreeTitle: '永久免费版', pFreePrice: '¥0',
+    pFree1: '全部基础与进阶翻译工具永久免费（10 国语言）', pFree2: '双语对照、页面点选规则、术语导入导出全开放',
+    pFree3: '支持自带 API Key 与本地/自定义模型直译', pFree4: '每日赠送 10 次内置高速 AI 精修体验', pFreeBtn: '安装插件即可使用',
+    pMonthTitle: 'AI 畅享月卡', oneTime: '一次性买断', pMonth1: '1,000 次内置高速 AI 精修额度',
+    pMonth2: '首次激活起 30 天有效，到期不自动扣费', pMonth3: '微信支付秒发激活码，免注册登录', pMonth4: '自动路由高速节点，命中本地动力记忆不重复扣费', buyBtn: '微信购买月卡',
+    pYearTitle: 'AI 畅享年卡', pYear1: '10,000 次内置高速 AI 精修额度', pYear2: '首次激活起 365 天有效，到期不自动扣费',
+    pYear3: '微信支付秒发激活码，免注册登录', pYear4: '重度阅读与科研工作者高性价比首选', buyYearBtn: '微信购买年卡',
+    howHeading: '三步极速激活', s1Title: '下单获取激活码', s1Desc: '选择月卡或年卡完成支付，订单页立即显示激活码。',
+    s2Title: '粘贴到插件激活', s2Desc: '打开「流星翻译 → 引擎 → 流星 AI」，粘贴激活码点击激活。',
+    s3Title: '畅享地道译文', s3Desc: '首次激活开始计算有效期，无需注册账号，随时查看剩余次数。',
+    priceM: '¥12.9', priceY: '¥119',
+  },
+};
+T['zh-TW'] = T['zh-CN'];
+T.ja = T.en;
+T.ko = T.en;
+
+function applyLang(code) {
+  const dict = T[code] || T.en;
+  const isCn = code === 'zh-CN';
+  document.documentElement.lang = code;
+  for (const el of document.querySelectorAll('[data-i]')) {
+    const k = el.getAttribute('data-i');
+    if (dict[k]) el.textContent = dict[k];
+  }
+  document.getElementById('priceMonth').innerHTML = `${dict.priceM} <small>${dict.oneTime}</small>`;
+  document.getElementById('priceYear').innerHTML = `${dict.priceY} <small>${dict.oneTime}</small>`;
+  document.getElementById('buyMonthBtn').href = isCn ? CHECKOUT.cnMonth : CHECKOUT.creemMonth;
+  document.getElementById('buyYearBtn').href = isCn ? CHECKOUT.cnYear : CHECKOUT.creemYear;
+  document.getElementById('tipHero').href = isCn ? CHECKOUT.cnTip : CHECKOUT.kofi;
+}
+
+const sel = document.getElementById('langSel');
+const qLang = new URLSearchParams(location.search).get('lang');
+const initLang = qLang && T[qLang] ? qLang : (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh-CN' : 'en';
+sel.value = initLang;
+applyLang(initLang);
+sel.onchange = () => applyLang(sel.value);
+</script>
+</body>
+</html>
