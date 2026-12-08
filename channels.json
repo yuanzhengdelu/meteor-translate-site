@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "channels": [
+    {
+      "id": "qq-main",
+      "type": "copy",
+      "badge": "QQ 群",
+      "title": {
+        "zh-CN": "流星翻译官方交流群",
+        "en": "Meteor Translate QQ Group"
+      },
+      "desc": {
+        "zh-CN": "规则包与术语包交流、网站适配反馈及创作者互助",
+        "en": "Rule & glossary packs, site adaptation feedback & creator chat"
+      },
+      "value": "836678819",
+      "actionLabel": {
+        "zh-CN": "复制群号",
+        "en": "Copy ID"
+      }
+    },
+    {
+      "id": "github-discussions",
+      "type": "link",
+      "badge": "GitHub",
+      "title": {
+        "zh-CN": "GitHub 创作者讨论区",
+        "en": "GitHub Discussions"
+      },
+      "desc": {
+        "zh-CN": "公开分享规则包、术语提案与跨平台适配讨论",
+        "en": "Public rule pack sharing, glossary proposals & Q&A"
+      },
+      "url": "https://github.com/yuanzhengdelu/meteor-translate-site/discussions",
+      "actionLabel": {
+        "zh-CN": "进入讨论区",
+        "en": "Open Discussions"
+      }
+    }
+  ]
+}

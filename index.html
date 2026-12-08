@@ -69,8 +69,8 @@
     <div class="cta-row" style="margin-top:20px">
       <a class="btn" href="skills/meteor-rule-pack/SKILL.md" target="_blank" rel="noopener" data-i="ctaRuleSkill">Rule Pack AI Skill</a>
       <a class="btn" href="skills/meteor-glossary-pack/SKILL.md" target="_blank" rel="noopener" data-i="ctaGlossSkill">Glossary Pack AI Skill</a>
-      <a class="btn" href="https://github.com/yuanzhengdelu/meteor-translate-site/discussions" target="_blank" rel="noopener" data-i="ctaDiscuss">Creator Discussions</a>
     </div>
+    <div id="channelGrid" class="channel-grid" aria-label="Community Channels"></div>
   </section>
 
   <section id="pricing">
@@ -198,7 +198,96 @@ T['zh-TW'] = T['zh-CN'];
 T.ja = T.en;
 T.ko = T.en;
 
+const DEFAULT_CHANNELS = [
+  {
+    id: 'qq-main', type: 'copy', badge: 'QQ 群',
+    title: { 'zh-CN': '流星翻译官方交流群', en: 'Meteor Translate QQ Group' },
+    desc: { 'zh-CN': '规则包与术语包交流、网站适配反馈及创作者互助', en: 'Rule & glossary packs, site adaptation feedback & creator chat' },
+    value: '836678819', actionLabel: { 'zh-CN': '复制群号', en: 'Copy ID' },
+  },
+  {
+    id: 'github-discussions', type: 'link', badge: 'GitHub',
+    title: { 'zh-CN': 'GitHub 创作者讨论区', en: 'GitHub Discussions' },
+    desc: { 'zh-CN': '公开分享规则包、术语提案与跨平台适配讨论', en: 'Public rule pack sharing, glossary proposals & Q&A' },
+    url: 'https://github.com/yuanzhengdelu/meteor-translate-site/discussions',
+    actionLabel: { 'zh-CN': '进入讨论区', en: 'Open Discussions' },
+  },
+];
+let siteChannels = DEFAULT_CHANNELS;
+let curLang = 'en';
+
+function pickL(field, lang) {
+  if (typeof field === 'string') return field;
+  if (!field || typeof field !== 'object') return '';
+  return field[lang] || field['zh-CN'] || field.en || Object.values(field)[0] || '';
+}
+
+function renderSiteChannels() {
+  const grid = document.getElementById('channelGrid');
+  if (!grid) return;
+  const isZh = curLang.startsWith('zh');
+  const nodes = siteChannels.filter(c => c && (c.type === 'copy' || (c.type === 'link' && /^https?:\/\//i.test(c.url || '')))).map(ch => {
+    const card = document.createElement('div');
+    card.className = 'channel-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'channel-meta';
+    const head = document.createElement('div');
+    head.className = 'channel-head';
+    const badge = document.createElement('span');
+    badge.className = 'channel-badge';
+    badge.textContent = ch.badge || '';
+    const title = document.createElement('span');
+    title.className = 'channel-title';
+    title.textContent = pickL(ch.title, curLang);
+    head.append(badge, title);
+    meta.append(head);
+
+    const desc = document.createElement('div');
+    desc.className = 'channel-desc';
+    desc.textContent = pickL(ch.desc, curLang);
+    meta.append(desc);
+
+    if (ch.type === 'copy' && ch.value) {
+      const code = document.createElement('code');
+      code.className = 'channel-code';
+      code.textContent = ch.value;
+      meta.append(code);
+    }
+
+    if (ch.type === 'copy') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn primary channel-btn';
+      const baseText = pickL(ch.actionLabel, curLang) || (isZh ? '复制' : 'Copy');
+      btn.textContent = baseText;
+      btn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(ch.value);
+          btn.textContent = isZh ? '已复制 ✓' : 'Copied ✓';
+          setTimeout(() => { btn.textContent = baseText; }, 1600);
+        } catch {
+          btn.textContent = isZh ? '请手动复制' : 'Copy failed';
+          setTimeout(() => { btn.textContent = baseText; }, 1600);
+        }
+      };
+      card.append(meta, btn);
+    } else {
+      const a = document.createElement('a');
+      a.className = 'btn channel-btn';
+      a.href = ch.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = pickL(ch.actionLabel, curLang) || (isZh ? '前往' : 'Open');
+      card.append(meta, a);
+    }
+    return card;
+  });
+  grid.replaceChildren(...nodes);
+}
+
 function applyLang(code) {
+  curLang = code;
   const dict = T[code] || T.en;
   const isCn = code === 'zh-CN';
   document.documentElement.lang = code;
@@ -211,6 +300,7 @@ function applyLang(code) {
   document.getElementById('buyMonthBtn').href = isCn ? CHECKOUT.cnMonth : CHECKOUT.creemMonth;
   document.getElementById('buyYearBtn').href = isCn ? CHECKOUT.cnYear : CHECKOUT.creemYear;
   document.getElementById('tipHero').href = isCn ? CHECKOUT.cnTip : CHECKOUT.kofi;
+  renderSiteChannels();
 }
 
 const sel = document.getElementById('langSel');
@@ -219,6 +309,16 @@ const initLang = qLang && T[qLang] ? qLang : (navigator.language || '').toLowerC
 sel.value = initLang;
 applyLang(initLang);
 sel.onchange = () => applyLang(sel.value);
+
+fetch('./channels.json', { cache: 'no-store' })
+  .then(r => (r.ok ? r.json() : null))
+  .then(d => {
+    if (d && Array.isArray(d.channels) && d.channels.length) {
+      siteChannels = d.channels;
+      renderSiteChannels();
+    }
+  })
+  .catch(() => {});
 
 fetch('https://zktmbwcdnankjvxunpqk.supabase.co/functions/v1/mt-community-api?action=stats')
   .then(r => r.json())
