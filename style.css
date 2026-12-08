@@ -21,7 +21,7 @@ a:hover { text-decoration: underline; }
 header { border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--fg); }
-.brand-dot { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #38bdf8); display: inline-block; }
+.brand-icon { width: 28px; height: 28px; border-radius: 7px; display: block; }
 .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; }
 .lang-sel { height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); font: inherit; font-size: 13px; }
 
@@ -51,6 +51,11 @@ h2 { margin: 0 0 20px; font-size: 24px; text-align: center; }
 
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.comm-sub { text-align: center; color: var(--muted); max-width: 600px; margin: -10px auto 22px; font-size: 14.5px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.stat-card { align-items: center; text-align: center; gap: 4px; padding: 18px 14px; }
+.stat-card b { font-size: 28px; color: var(--accent); line-height: 1.2; }
+.stat-card span { color: var(--muted); font-size: 13px; }
 
 .legal { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
 .legal h1 { margin-top: 0; font-size: 28px; }

@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "skillsVersion": "1.0.0",
+  "packSchemaVersion": 1,
+  "minAppVersion": "2.1",
+  "updatedAt": "2026-12-08",
+  "homepage": "https://meteor.jikedongfeng.top",
+  "discussionsUrl": "https://github.com/yuanzhengdelu/meteor-translate-site/discussions",
+  "skills": [
+    {
+      "id": "meteor-rule-pack",
+      "type": "rule_pack",
+      "name": "流星翻译 · 规则包制作 Skill",
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-08",
+      "url": "https://meteor.jikedongfeng.top/skills/meteor-rule-pack/SKILL.md",
+      "summary": "指导 AI 分析目标网站 DOM、挑选稳定的黑名单/白名单 CSS 选择器并输出严格合规的 rule_pack JSON"
+    },
+    {
+      "id": "meteor-glossary-pack",
+      "type": "glossary_pack",
+      "name": "流星翻译 · 术语包制作 Skill",
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-08",
+      "url": "https://meteor.jikedongfeng.top/skills/meteor-glossary-pack/SKILL.md",
+      "summary": "指导 AI 提炼分领域/分站点的高质量专业术语、区分保留原词与规范译法并输出合规的 glossary_pack JSON"
+    }
+  ]
+}

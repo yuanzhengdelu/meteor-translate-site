@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meteor Translate — Fast, Accurate Web Translator</title>
 <meta name="description" content="Fast, accurate browser translation with sentence merging, bilingual view, smart site protection, local AI support, and optional cloud AI polish passes.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="./"><span class="brand-dot"></span><span data-i="brand">Meteor Translate</span></a>
+    <a class="brand" href="./"><img class="brand-icon" src="favicon-32.png" alt="Meteor Translate" width="28" height="28"><span data-i="brand">Meteor Translate</span></a>
     <div class="nav-links">
       <a href="#features" data-i="navFeatures">Features</a>
       <a href="#pricing" data-i="navPricing">Pricing</a>
@@ -51,6 +54,22 @@
         <h3 data-i="f3Title">Bilingual, Glossary & Local AI</h3>
         <p data-i="f3Desc">Switch between replace and bilingual view, import/export custom glossaries, connect local OpenAI-compatible models, or enable high-speed AI Polish.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <h2 data-i="commHeading">Open Rule &amp; Glossary Community</h2>
+    <p class="comm-sub" data-i="commSub">Create, share, and install declarative site rule packs and domain glossary packs right inside the extension — or generate them with AI using our open Skills.</p>
+    <div class="stat-grid">
+      <div class="card stat-card"><b id="stContrib">1+</b><span data-i="stContrib">Contributors</span></div>
+      <div class="card stat-card"><b id="stRules">1+</b><span data-i="stRules">Rule Packs</span></div>
+      <div class="card stat-card"><b id="stGloss">1+</b><span data-i="stGloss">Glossary Packs</span></div>
+      <div class="card stat-card"><b id="stInstalls">2+</b><span data-i="stInstalls">Pack Installs</span></div>
+    </div>
+    <div class="cta-row" style="margin-top:20px">
+      <a class="btn" href="skills/meteor-rule-pack/SKILL.md" target="_blank" rel="noopener" data-i="ctaRuleSkill">Rule Pack AI Skill</a>
+      <a class="btn" href="skills/meteor-glossary-pack/SKILL.md" target="_blank" rel="noopener" data-i="ctaGlossSkill">Glossary Pack AI Skill</a>
+      <a class="btn" href="https://github.com/yuanzhengdelu/meteor-translate-site/discussions" target="_blank" rel="noopener" data-i="ctaDiscuss">Creator Discussions</a>
     </div>
   </section>
 
@@ -144,8 +163,11 @@ const T = {
     pYearTitle: 'AI Polish · Yearly Pass', pYear1: '10,000 high-speed AI Polish batches', pYear2: 'Valid for 365 days from first activation',
     pYear3: 'No account required, instant license key delivery', pYear4: 'Best value for heavy readers & researchers', buyYearBtn: 'Get Yearly Key',
     howHeading: 'How Activation Works', s1Title: 'Choose a Pass', s1Desc: 'Complete one-time checkout. Your license key is delivered immediately on screen and via receipt.',
-    s2Title: 'Paste in Extension', s2Desc: 'Open Meteor Translate → Engine → Meteor AI, paste your license key, and click Activate.',
+    s2Title: 'Paste in Extension', s2Desc: 'Open Meteor Translate → Settings → Account & AI, paste your license key, and click Activate.',
     s3Title: 'Start Reading', s3Desc: 'Quota activates immediately. Validity starts when you activate, not when you purchase.',
+    commHeading: 'Open Rule & Glossary Community', commSub: 'Create, share, and install declarative site rule packs and domain glossary packs right inside the extension — or generate them with AI using our open Skills.',
+    stContrib: 'Contributors', stRules: 'Rule Packs', stGloss: 'Glossary Packs', stInstalls: 'Pack Installs',
+    ctaRuleSkill: 'Rule Pack AI Skill', ctaGlossSkill: 'Glossary Pack AI Skill', ctaDiscuss: 'Creator Discussions',
     priceM: '$3.99', priceY: '$34.99',
   },
   'zh-CN': {
@@ -164,8 +186,11 @@ const T = {
     pYearTitle: 'AI 畅享年卡', pYear1: '10,000 次内置高速 AI 精修额度', pYear2: '首次激活起 365 天有效，到期不自动扣费',
     pYear3: '微信支付秒发激活码，免注册登录', pYear4: '重度阅读与科研工作者高性价比首选', buyYearBtn: '微信购买年卡',
     howHeading: '三步极速激活', s1Title: '下单获取激活码', s1Desc: '选择月卡或年卡完成支付，订单页立即显示激活码。',
-    s2Title: '粘贴到插件激活', s2Desc: '打开「流星翻译 → 引擎 → 流星 AI」，粘贴激活码点击激活。',
+    s2Title: '粘贴到插件激活', s2Desc: '打开「流星翻译 → 设置 → 会员与 AI」，粘贴激活码点击激活。',
     s3Title: '畅享地道译文', s3Desc: '首次激活开始计算有效期，无需注册账号，随时查看剩余次数。',
+    commHeading: '开放规则与术语社区', commSub: '在插件「社区」内一键安装网站规则包与领域术语包，也可用我们的开放 AI Skill 让 AI 直接为你生成。',
+    stContrib: '社区贡献者', stRules: '规则包', stGloss: '术语包', stInstalls: '累计安装',
+    ctaRuleSkill: '规则包开放 Skill', ctaGlossSkill: '术语包开放 Skill', ctaDiscuss: '创作者交流区',
     priceM: '¥12.9', priceY: '¥119',
   },
 };
@@ -194,6 +219,17 @@ const initLang = qLang && T[qLang] ? qLang : (navigator.language || '').toLowerC
 sel.value = initLang;
 applyLang(initLang);
 sel.onchange = () => applyLang(sel.value);
+
+fetch('https://zktmbwcdnankjvxunpqk.supabase.co/functions/v1/mt-community-api?action=stats')
+  .then(r => r.json())
+  .then(s => {
+    if (!s || !s.ok) return;
+    document.getElementById('stContrib').textContent = String(s.contributors ?? 1);
+    document.getElementById('stRules').textContent = String(s.rulePacks ?? 1);
+    document.getElementById('stGloss').textContent = String(s.glossaryPacks ?? 1);
+    document.getElementById('stInstalls').textContent = String(s.totalInstalls ?? 2);
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>
