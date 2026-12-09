@@ -4,34 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy — Meteor Translate / 隐私政策 — 流星翻译</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./"><span class="brand-dot"></span>Meteor Translate / 流星翻译</a><a href="./">Home / 返回首页</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><img class="brand-icon" src="favicon-32.png" alt="" width="28" height="28">Meteor Translate / 流星翻译</a><a href="./">Home / 返回首页</a></div></header>
 <main class="legal">
   <h1>Privacy Policy / 隐私政策</h1>
-  <p>Last Updated: 2026-12-07</p>
+  <p>Last Updated: 2026-12-08</p>
 
-  <h2>1. Data Minimization & No Account Required / 数据最小化与免注册</h2>
-  <p>Meteor Translate operates without user accounts, passwords, or personal profiles. All user preferences, site rules, custom glossaries, API keys (if provided), and local translation caches stay strictly inside your browser storage (<code>chrome.storage.local</code> and local IndexedDB).</p>
-  <p>流星翻译无需注册账号。您的偏好设置、网站规则、自定义术语、自带 API Key 及本地翻译缓存均仅保存在您本机浏览器存储中。</p>
+  <h2>1. Data Minimization &amp; No Account Required for Translation / 数据最小化与免注册翻译</h2>
+  <p>Core web translation in Meteor Translate works without creating an account. All translation preferences, site rules, installed rule/glossary packs, personal glossaries, bring-your-own API keys (if provided), and local translation caches stay strictly inside your browser storage (<code>chrome.storage.local</code> and local IndexedDB).</p>
+  <p>流星翻译的全部核心网页翻译功能均无需注册账号。您的偏好设置、网站规则、已装规则包与术语包、个人术语、自带 API Key 及本地翻译缓存均仅保存在您本机浏览器存储中。</p>
 
-  <h2>2. What Data Is Sent for Translation / 翻译时的必要传输</h2>
+  <h2>2. Data Transmitted Only When You Use Specific Features / 仅在您使用对应功能时传输的数据</h2>
   <ul>
-    <li><strong>Webpage text you choose to translate</strong>: Only visible text snippets on pages where you actively enable translation (or configure auto-translate) are transmitted to your selected translation provider (Google/Microsoft translation endpoints, your own local/custom endpoint, your BYOK provider, or Meteor AI proxy). Hidden elements and password/form inputs are automatically skipped.</li>
-    <li><strong>Anonymous Client ID</strong>: When using built-in Meteor AI Polish or activating a license key, a randomly generated anonymous identifier (<code>mt-…</code>) is sent solely to track daily free quota and license pass balance. It cannot identify your real identity.</li>
-    <li><strong>Optional Site Issue Feedback</strong>: Only if you explicitly submit a site issue report, the reported domain name, preset version, and your message are sent to our feedback inbox to improve site rules.</li>
+    <li><strong>Webpage text you choose to translate / 您主动选择翻译的网页可见文本</strong>: Only visible text snippets on pages where you actively trigger translation (or explicitly enable auto-translate) are transmitted to your selected translation provider (Google/Microsoft endpoints, your own local/custom endpoint, your BYOK API provider, or the Meteor AI proxy). Hidden elements, password fields, and interactive form inputs are automatically skipped. Translated snippets sent to our Meteor AI proxy are processed in memory and discarded immediately without server-side storage.</li>
+    <li><strong>Anonymous Client ID / 匿名客户端标识</strong>: When using built-in Meteor AI Polish or activating a license key, a randomly generated anonymous identifier (<code>mt-…</code>) is sent solely to track daily free quota and pass balance. It does not identify your real identity.</li>
+    <li><strong>Optional Creator Account (Community Packs Only) / 可选创作者账号（仅用于开放社区）</strong>: Signing in via email/password or Google Sign-In (authenticated through Supabase Auth) is completely optional and only needed if you choose to publish or manage community rule/glossary packs, redeem invite codes, or submit abuse reports. We store only your email address, chosen display name, and the declarative JSON packs you choose to publish.</li>
+    <li><strong>Optional Site Feedback &amp; Scrubbed Diagnostics (Disabled by Default) / 可选异常反馈与脱敏诊断（默认关闭）</strong>: Automatic error diagnostics reporting is <strong>off by default</strong>. Only if you manually enable diagnostic reporting or submit a site issue report will the extension send scrubbed technical metadata (error category, HTTP status, domain name, rule preset version, and your feedback note) — never webpage text, cookies, credentials, or API keys.</li>
+    <li><strong>Public Community Catalog &amp; Channel Config / 公开社区目录与渠道配置</strong>: When you open the Settings → Community tab or Channels dialog, the extension fetches public declarative rule/glossary pack listings and community channel links.</li>
   </ul>
 
-  <h2>3. What We Never Do / 我们绝不做的事</h2>
+  <h2>3. Limited Use &amp; What We Never Do / 有限使用承诺与绝不做的事</h2>
   <ul>
-    <li>We never collect browsing history, cookies, passwords, or form inputs.</li>
-    <li>We never sell, rent, or transfer user data to third parties or advertisers.</li>
-    <li>We do not store your translated page text on our servers; AI proxy requests are processed in memory and discarded immediately after returning the translation.</li>
+    <li>We never collect browsing history, cookies, passwords, payment card details, or form inputs.</li>
+    <li>We never sell, rent, or transfer user data to third parties, data brokers, or advertisers.</li>
+    <li>We never use user data for personalized advertising, profiling, creditworthiness, or lending decisions.</li>
+    <li>All data handling strictly complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</li>
   </ul>
 
-  <h2>4. Contact / 联系方式</h2>
-  <p>For any privacy questions or data removal requests, email <a href="mailto:eugeniapatton24@gmail.com">eugeniapatton24@gmail.com</a>.</p>
+  <h2>4. Data Deletion &amp; Contact / 数据删除与联系方式</h2>
+  <p>You can clear all local extension data at any time by uninstalling the extension or clearing browser storage. To request deletion of an optional creator account or published community packs, email <a href="mailto:eugeniapatton24@gmail.com">eugeniapatton24@gmail.com</a>.</p>
+  <p>卸载插件即可彻底清除本机全部数据；如需注销可选的创作者社区账号或删除相关数据，请发邮件至 <a href="mailto:eugeniapatton24@gmail.com">eugeniapatton24@gmail.com</a>，我们将在 7 个工作日内处理。</p>
 </main>
 </body>
 </html>
