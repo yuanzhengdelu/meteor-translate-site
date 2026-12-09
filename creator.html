@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创作者中心 — 流星翻译 · Meteor Translate Creator Studio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<style>
+  .studio-wrap { max-width: 980px; margin: 28px auto 72px; padding: 0 20px; display: flex; flex-direction: column; gap: 20px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .btn-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn.sm { height: 34px; padding: 0 14px; font-size: 13px; cursor: pointer; }
+  .btn.danger { color: #dc2626; border-color: rgba(220,38,38,.35); }
+  .pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  .pill.accent { background: var(--soft); border-color: transparent; color: var(--accent); }
+  .pill.ok { background: rgba(22,163,74,.12); border-color: transparent; color: #15803d; }
+  .pill.gold { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); gap: 4px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 7px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 720px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .field input, .field select, .field textarea {
+    padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px;
+    background: var(--bg); color: var(--fg); font: inherit; font-size: 13.5px;
+  }
+  .field textarea { font-family: Consolas, ui-monospace, monospace; line-height: 1.5; resize: vertical; }
+  .ai-bar {
+    padding: 12px 14px; border-radius: 11px; background: var(--soft); border: 1px dashed var(--accent);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px;
+  }
+  .msg { padding: 11px 14px; border-radius: 10px; font-size: 13.5px; }
+  .msg.ok { background: rgba(22,163,74,.10); color: #15803d; border: 1px solid rgba(22,163,74,.28); }
+  .msg.err { background: rgba(239,68,68,.10); color: #dc2626; border: 1px solid rgba(239,68,68,.28); }
+  .invite-box {
+    padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .invite-box code { padding: 3px 9px; border-radius: 6px; background: var(--soft); color: var(--accent); font-family: Consolas, monospace; font-weight: 700; font-size: 14px; }
+  .plaza-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .p-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+  .p-card h3 { margin: 0; font-size: 15.5px; }
+  .p-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./">
+      <img class="brand-icon" src="favicon-32.png" alt="" width="28" height="28">
+      <span>流星翻译 · 创作者中心</span>
+    </a>
+    <div class="nav-links">
+      <a href="skills/meteor-rule-pack/SKILL.md" target="_blank" rel="noopener">规则包 Skill</a>
+      <a href="skills/meteor-glossary-pack/SKILL.md" target="_blank" rel="noopener">术语包 Skill</a>
+      <a href="./">返回官网</a>
+    </div>
+  </div>
+</header>
+
+<main class="studio-wrap">
+  <!-- 1. 创作者身份与邀请码 -->
+  <section class="panel">
+    <div class="row">
+      <div>
+        <h2 style="margin:0;text-align:left;font-size:19px;">创作者身份</h2>
+        <div class="muted" id="authSubtitle">未登录也可以访客直发（基础权重）；登录后解锁更高配额、官方/受邀认证与社区举报治理。</div>
+      </div>
+      <div class="btn-row" id="authGuestBtns">
+        <a class="btn primary sm" id="btnGoLogin" href="auth.html">Google / 邮箱登录</a>
+      </div>
+      <div class="btn-row" id="authUserBtns" hidden>
+        <span class="pill" id="uBadge"></span>
+        <b id="uName"></b>
+        <span class="muted" id="uEmail"></span>
+        <button type="button" class="btn sm danger" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+
+    <div id="authExtraBox" style="display:flex;flex-direction:column;gap:10px;" hidden>
+      <div id="redeemRow" class="row" style="justify-content:flex-start;">
+        <input id="inRedeem" type="text" placeholder="输入邀请码升级为受邀认证创作者" style="height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:260px;">
+        <button type="button" class="btn primary sm" id="btnRedeem">兑换邀请码</button>
+      </div>
+      <div id="myInviteBox" class="invite-box" hidden>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <b>我的专属单次邀请码：</b>
+          <code id="myInviteCode">-</code>
+          <span class="muted" id="myInviteNote">用完自动生成下一枚（每日限 1 枚，累计上限 20 人）</span>
+        </div>
+        <button type="button" class="btn sm" id="btnCopyInvite">复制邀请码</button>
+      </div>
+    </div>
+    <div id="authMsg" class="msg" hidden></div>
+  </section>
+
+  <!-- 2. 社区举报处理卡片（从插件点小旗子跳转携带 ?report=<id> 时自动展开） -->
+  <section class="panel" id="reportPanel" hidden>
+    <div class="row">
+      <div>
+        <h2 style="margin:0;text-align:left;font-size:18px;">举报失效或违规内容</h2>
+        <div class="muted" id="reportTargetDesc"></div>
+      </div>
+      <button type="button" class="btn sm" id="btnDismissReport">关闭</button>
+    </div>
+    <div class="field">
+      <label for="inReportReason">举报原因（选填）</label>
+      <input id="inReportReason" type="text" placeholder="如：选择器导致页面大片失效 / 包含广告或无关内容">
+    </div>
+    <div class="row">
+      <span class="muted">举报需要登录创作者账号以防止恶意刷单</span>
+      <button type="button" class="btn primary sm" id="btnSubmitReport">提交举报</button>
+    </div>
+    <div id="reportMsg" class="msg" hidden></div>
+  </section>
+
+  <!-- 3. 发布规则包 / 术语包工作台 -->
+  <section class="panel">
+    <div class="row">
+      <h2 style="margin:0;text-align:left;font-size:19px;">发布规则包 / 术语包到社区广场</h2>
+      <div class="btn-row">
+        <button type="button" class="btn sm" id="btnImportJson">导入 JSON 自动填表</button>
+        <button type="button" class="btn sm" id="btnLoadSample">填入标准范本</button>
+        <input type="file" id="fileJson" accept=".json" hidden>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="seg">
+        <button type="button" id="tabRule" class="on">规则包（网站黑/白名单）</button>
+        <button type="button" id="tabGlossary">术语包（领域/站点词典）</button>
+      </div>
+      <span class="muted">发布后立即同步至所有用户的「流星翻译 → 社区广场」</span>
+    </div>
+
+    <div class="ai-bar">
+      <span>✨ 推荐用 AI 生成标准包：把开放 Skill 交给 Claude / Cursor / ChatGPT，生成 JSON 后点上方「导入 JSON 自动填表」直接发布！</span>
+      <div class="btn-row">
+        <a class="btn sm" id="skillDocLink" href="skills/meteor-rule-pack/SKILL.md" target="_blank" rel="noopener">打开对应 Skill</a>
+        <button type="button" class="btn sm" id="btnCopyAiPrompt">复制 AI 提示词</button>
+      </div>
+    </div>
+
+    <div class="g3">
+      <div class="field"><label for="pName">包名称 *</label><input id="pName" placeholder="如：开发者文档站规则包"></div>
+      <div class="field"><label for="pVersion">版本号 *</label><input id="pVersion" value="1.0.0" placeholder="1.0.0"></div>
+      <div class="field"><label for="pId">唯一编号（留空自动生成，更新同包可填原 ID）</label><input id="pId" placeholder="自动生成全局唯一 ID"></div>
+    </div>
+    <div class="g3">
+      <div class="field"><label for="pAuthor">发布者名称</label><input id="pAuthor" placeholder="默认使用登录昵称"></div>
+      <div class="field"><label for="pHomepage">发布者主页（可选）</label><input id="pHomepage" type="url" placeholder="https://github.com/..."></div>
+      <div class="field">
+        <label for="pLicense">共享协议</label>
+        <select id="pLicense">
+          <option value="MIT">MIT</option>
+          <option value="CC-BY-4.0">CC-BY-4.0</option>
+          <option value="CC0-1.0">CC0-1.0</option>
+          <option value="Apache-2.0">Apache-2.0</option>
+        </select>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="field"><label for="pRegions">适用地区（逗号分隔）</label><input id="pRegions" value="global, CN, TW" placeholder="global, CN, TW, JP, US"></div>
+      <div class="field"><label for="pFromLang">源语种（* 表示通用）</label><input id="pFromLang" value="en" placeholder="en, ja 或 *"></div>
+      <div class="field"><label for="pToLang">目标语种（* 表示通用）</label><input id="pToLang" value="zh-CN, zh-TW" placeholder="zh-CN, zh-TW 或 *"></div>
+    </div>
+    <div class="g2">
+      <div class="field"><label for="pTags">分类标签（逗号分隔）</label><input id="pTags" value="开发, AI" placeholder="开发, AI, 学术, 游戏"></div>
+      <div class="field"><label for="pSummary">一句话简介 *</label><input id="pSummary" placeholder="简述这个包解决什么网站的翻译或术语痛点"></div>
+    </div>
+
+    <!-- 规则包载荷 -->
+    <div id="secRule" class="field">
+      <label for="pRulesJson">站点规则数组 JSON（每条包含 match、name、mode: "blacklist"|"whitelist"、skip/only 选择器）*</label>
+      <textarea id="pRulesJson" rows="10" placeholder='[{"id":"example","match":"example.com","name":"示例站点","desc":"保护代码区","mode":"blacklist","skip":["pre","code"]}]'></textarea>
+    </div>
+
+    <!-- 术语包载荷 -->
+    <div id="secGlossary" style="display:flex;flex-direction:column;gap:12px;" hidden>
+      <div class="g2">
+        <div class="field"><label for="pDomains">生效网站范围（留空=全网生效，逗号分隔）</label><input id="pDomains" placeholder="github.com, arxiv.org"></div>
+        <div class="field" style="justify-content:flex-end;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;height:38px;">
+            <input type="checkbox" id="pCaseSensitive" style="width:16px;height:16px;"> 区分大小写（默认忽略大小写）
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pEntriesText">术语词条（支持每行「原词,译法,注释」CSV，译法留空表示保持原词；也支持直接粘贴 JSON 数组）*</label>
+        <textarea id="pEntriesText" rows="9" placeholder="Transformer,,保持原词&#10;Fine-tuning,微调,大模型常见术语&#10;Hallucination,幻觉,AI 领域"></textarea>
+      </div>
+    </div>
+
+    <div id="pubMsg" class="msg" hidden></div>
+    <div class="row">
+      <button type="button" class="btn sm" id="btnDownloadJson">下载 JSON 备份</button>
+      <button type="button" class="btn primary sm" id="btnPublish">发布到社区广场</button>
+    </div>
+  </section>
+
+  <!-- 4. 社区广场最新包列表 -->
+  <section class="panel">
+    <div class="row">
+      <h2 style="margin:0;text-align:left;font-size:19px;">社区广场最新包 <span class="muted" id="plazaCount"></span></h2>
+      <button type="button" class="btn sm" id="btnRefresh">刷新列表</button>
+    </div>
+    <div id="plazaList" class="plaza-list"></div>
+  </section>
+</main>
+
+<script type="module" src="creator.js"></script>
+</body>
+</html>

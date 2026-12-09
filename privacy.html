@@ -14,15 +14,15 @@
   <h1>Privacy Policy / 隐私政策</h1>
   <p>Last Updated: 2026-12-08</p>
 
-  <h2>1. Data Minimization &amp; No Account Required for Translation / 数据最小化与免注册翻译</h2>
-  <p>Core web translation in Meteor Translate works without creating an account. All translation preferences, site rules, installed rule/glossary packs, personal glossaries, bring-your-own API keys (if provided), and local translation caches stay strictly inside your browser storage (<code>chrome.storage.local</code> and local IndexedDB).</p>
-  <p>流星翻译的全部核心网页翻译功能均无需注册账号。您的偏好设置、网站规则、已装规则包与术语包、个人术语、自带 API Key 及本地翻译缓存均仅保存在您本机浏览器存储中。</p>
+  <h2>1. Data Minimization &amp; Zero Account in the Extension / 数据最小化与插件端零账号</h2>
+  <p>The Meteor Translate browser extension has no account system, login, or user profile. All translation preferences, site rules, installed rule/glossary packs, personal glossaries, bring-your-own API keys (if provided), and local translation caches stay strictly inside your browser storage (<code>chrome.storage.local</code> and local IndexedDB).</p>
+  <p>流星翻译浏览器扩展本身完全不含账号注册或登录功能。您的偏好设置、网站规则、已装规则包与术语包、个人术语、自带 API Key 及本地翻译缓存均仅保存在您本机浏览器存储中。</p>
 
   <h2>2. Data Transmitted Only When You Use Specific Features / 仅在您使用对应功能时传输的数据</h2>
   <ul>
     <li><strong>Webpage text you choose to translate / 您主动选择翻译的网页可见文本</strong>: Only visible text snippets on pages where you actively trigger translation (or explicitly enable auto-translate) are transmitted to your selected translation provider (Google/Microsoft endpoints, your own local/custom endpoint, your BYOK API provider, or the Meteor AI proxy). Hidden elements, password fields, and interactive form inputs are automatically skipped. Translated snippets sent to our Meteor AI proxy are processed in memory and discarded immediately without server-side storage.</li>
     <li><strong>Anonymous Client ID / 匿名客户端标识</strong>: When using built-in Meteor AI Polish or activating a license key, a randomly generated anonymous identifier (<code>mt-…</code>) is sent solely to track daily free quota and pass balance. It does not identify your real identity.</li>
-    <li><strong>Optional Creator Account (Community Packs Only) / 可选创作者账号（仅用于开放社区）</strong>: Signing in via email/password or Google Sign-In on our official website (<code>meteor.jikedongfeng.top/auth.html</code>) is completely optional and only needed if you choose to publish or manage community rule/glossary packs, redeem invite codes, or submit abuse reports. We store only your email address, chosen display name, and the declarative JSON packs you choose to publish.</li>
+    <li><strong>Optional Website Creator Studio (Separate Website Only) / 官网创作者中心（独立网页，与扩展隔离）</strong>: Creators who voluntarily visit our standalone website (<code>meteor.jikedongfeng.top/creator.html</code>) to publish declarative rule/glossary packs, redeem invite codes, or submit abuse reports may optionally sign in via email or Google Sign-In on the website. The browser extension itself never collects, accesses, or stores your email, password, or creator login tokens.</li>
     <li><strong>Optional Site Feedback &amp; Scrubbed Diagnostics (Disabled by Default) / 可选异常反馈与脱敏诊断（默认关闭）</strong>: Automatic error diagnostics reporting is <strong>off by default</strong>. Only if you manually enable diagnostic reporting or submit a site issue report will the extension send scrubbed technical metadata (error category, HTTP status, domain name, rule preset version, and your feedback note) — never webpage text, cookies, credentials, or API keys.</li>
     <li><strong>Public Community Catalog &amp; Channel Config / 公开社区目录与渠道配置</strong>: When you open the Settings → Community tab or Channels dialog, the extension fetches public declarative rule/glossary pack listings and community channel links.</li>
   </ul>
