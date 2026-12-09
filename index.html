@@ -321,7 +321,7 @@ fetch('./channels.json', { cache: 'no-store' })
   })
   .catch(() => {});
 
-fetch('https://zktmbwcdnankjvxunpqk.supabase.co/functions/v1/mt-community-api?action=stats')
+fetch('https://meteor-api.773829.xyz/mt-community-api?action=stats')
   .then(r => r.json())
   .then(s => {
     if (!s || !s.ok) return;

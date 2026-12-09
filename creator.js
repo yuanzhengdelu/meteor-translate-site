@@ -1,5 +1,5 @@
 // 流星翻译官网 · 创作者中心逻辑模块（登录态维护、邀请码管理、规则包/术语包发布、举报与广场预览）
-const COMMUNITY_API = 'https://zktmbwcdnankjvxunpqk.supabase.co/functions/v1/mt-community-api';
+const COMMUNITY_API = 'https://meteor-api.773829.xyz/mt-community-api';
 const SESSION_KEY = 'meteor_creator_session_v1';
 const CLIENT_ID_KEY = 'meteor_web_client_id_v1';
 
