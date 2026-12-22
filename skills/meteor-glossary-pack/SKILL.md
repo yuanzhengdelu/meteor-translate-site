@@ -104,4 +104,4 @@ manifest_url: https://meteor.jikedongfeng.top/skills/manifest.json
 2. 检查去重（同 `src` 忽略大小写不重复），确认没有任何 `dst` 含网址或空 `src`。
 3. 核对 JSON 严格合法，保存为 `<id>-v<version>.json`（或输出纯 JSON 代码块），提示用户：
    - 打开「流星翻译 → 右上角 ⚙ 设置 → 社区 → **导入 JSON**」立即生效；
-   - 点击右侧 **「发布」** 即可分享给社区所有用户。
+   - 前往官网创作者中心 `https://meteor.jikedongfeng.top/creator.html` 使用 Google 登录并导入发布即可分享给社区所有用户。

@@ -133,7 +133,27 @@ function parseEntriesText(raw) {
   for (const line of s.split(/\r?\n/)) {
     const t = line.trim();
     if (!t || t.startsWith('#')) continue;
-    const parts = t.includes('\t') ? t.split('\t') : t.split(',');
+    let parts;
+    if (t.includes('\t')) {
+      parts = t.split('\t').map(x => x.replace(/^"|"$/g, '').trim());
+    } else {
+      parts = [];
+      let cur = '';
+      let inQ = false;
+      for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        if (ch === '"') {
+          if (inQ && t[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === ',' && !inQ) {
+          parts.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      parts.push(cur.trim());
+    }
     const src = (parts[0] || '').trim();
     if (!src) continue;
     out.push({
@@ -406,7 +426,7 @@ if (reportPackId) {
 $('btnDismissReport').onclick = () => { $('reportPanel').hidden = true; };
 $('btnSubmitReport').onclick = async () => {
   if (!session?.accessToken) {
-    showMsg('reportMsg', '请先点击上方「Google / 邮箱登录」后再提交举报', 'err');
+    showMsg('reportMsg', '请先点击上方「Google 账号登录」后再提交举报', 'err');
     return;
   }
   $('btnSubmitReport').disabled = true;

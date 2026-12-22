@@ -1,0 +1,102 @@
+{
+  "version": "2026.12.3",
+  "updatedAt": "2026-12-08",
+  "rules": [
+    {
+      "id": "gemini",
+      "match": "gemini.google.com",
+      "name": "Gemini",
+      "version": "1.2",
+      "updatedAt": "2026-12-07",
+      "desc": "保留对话流、输入区、模型切换器与浮层菜单原文，避免翻译写入干扰流式输出与 Angular 交互状态",
+      "skip": [
+        "chat-window-content", "assistant-messages-primary", "model-response", "user-query", "message-content", "model-thoughts", "[role=\"log\"]",
+        "input-container", "input-area-v2", "rich-textarea", "bard-mode-switcher", "toolbox-drawer",
+        "gem-popover", ".cdk-overlay-container", "sidenav-mavatar-footer", "side-nav-sparkle-button"
+      ]
+    },
+    {
+      "id": "x",
+      "match": "x.com",
+      "name": "X（推特）",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "只翻译推文、个人简介和链接卡片，名字、界面不翻",
+      "only": ["[data-testid=\"tweetText\"]", "[data-testid=\"UserDescription\"]", "[data-testid=\"card.wrapper\"]"]
+    },
+    {
+      "id": "github",
+      "match": "github.com",
+      "name": "GitHub",
+      "version": "1.2",
+      "updatedAt": "2026-12-08",
+      "desc": "保留代码、diff、文件名、分支名、用户名、仓库/作品名与语言标签原文，其余界面、设置、README 与 Issue 正常翻译",
+      "skip": [
+        "[data-testid=\"code-lines-container\"]", ".react-code-lines", ".blob-code", ".diff-table", ".highlight", "#read-only-cursor-text-area",
+        ".react-directory-row-name-cell-large-screen", ".react-directory-row-name-cell-small-screen", ".react-directory-filename-column",
+        "[data-testid=\"repos-file-tree-container\"]", ".file-info",
+        "[class*=\"contextCrumb\"]", "[data-testid=\"repo-name-wrapper\"]", "[data-testid=\"repo-name-link\"]",
+        "h3:has(> a > span.text-normal)", "h2:has(> a > span.text-normal)", "a[itemprop=\"name codeRepository\"]",
+        ".pinned-item-list-item .repo", "[data-testid=\"results-list\"] .search-title", "[itemprop=\"programmingLanguage\"]",
+        "[data-hovercard-type=\"user\"]", "[data-hovercard-type=\"organization\"]", "[data-testid=\"author-avatar\"]",
+        ".p-nickname", ".vcard-username",
+        ".ref-selector-button-text-container", "[class*=\"RefSelectorText\"]", ".commit-sha", "[class*=\"CommitHash\"]"
+      ]
+    },
+    {
+      "id": "youtube",
+      "match": "youtube.com",
+      "name": "YouTube",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "只翻译视频标题、简介和评论，频道名、界面不翻",
+      "only": ["ytd-watch-metadata #title", "#description-inline-expander", "#content-text", "#video-title", "yt-lockup-view-model h3"]
+    },
+    {
+      "id": "wikipedia",
+      "match": "wikipedia.org",
+      "name": "维基百科",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "只翻译标题、正文和目录，参考文献、公式、脚注编号不翻",
+      "only": ["#firstHeading", "#mw-content-text", "#vector-toc"],
+      "skip": ["sup.reference", ".mw-editsection", ".mwe-math-element", "cite", ".references", ".mw-cite-backlink"]
+    },
+    {
+      "id": "stackoverflow",
+      "match": "stackoverflow.com",
+      "name": "Stack Overflow",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "只翻译问题、回答和评论，用户名、界面不翻",
+      "only": ["#question-header h1", ".s-prose", ".comment-copy", ".question-hyperlink", ".s-post-summary--content-title", ".s-post-summary--content-excerpt"]
+    },
+    {
+      "id": "hn",
+      "match": "news.ycombinator.com",
+      "name": "Hacker News",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "只翻译标题和评论，用户名、站点名不翻",
+      "only": [".titleline", ".commtext", ".toptext"]
+    },
+    {
+      "id": "reddit",
+      "match": "reddit.com",
+      "name": "Reddit",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "只翻译帖子标题、正文和评论，用户名、版块名不翻",
+      "only": ["shreddit-post [slot=\"title\"]", "shreddit-post [slot=\"text-body\"]", "shreddit-comment [slot=\"comment\"]", ".thing a.title", ".thing .md"]
+    },
+    {
+      "id": "amazon",
+      "match": "amazon.*",
+      "name": "亚马逊（各国站）",
+      "version": "1.0",
+      "updatedAt": "2026-12-06",
+      "desc": "按钮、下拉框不翻，避免点不动",
+      "skip": [".a-button", ".a-dropdown-container", "select"]
+    }
+  ]
+}

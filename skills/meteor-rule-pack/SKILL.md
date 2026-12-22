@@ -19,7 +19,7 @@ manifest_url: https://meteor.jikedongfeng.top/skills/manifest.json
 
 ## 1. 先选模式：黑名单 vs 白名单
 
-流星翻译默认已自动跳过 `code / pre / kbd / svg / math / input / textarea / select / aria-hidden / 图标字体 / 局部 translate="no"`，因此**不需要重复写这些基础标签**。只需针对目标网站的业务结构二选一：
+流星翻译默认已自动跳过 `code / pre / kbd / svg / math / input（正文）/ textarea / aria-hidden / 图标字体 / 局部 translate="no"`（注意：下拉菜单 `<select>/<option>` 以及 `placeholder`/`title`/按钮 `input[value]` 属性已放开安全翻译），因此**不需要重复写这些基础标签**。只需针对目标网站的业务结构二选一：
 
 1. **黑名单模式（`mode: "blacklist"`，推荐首选）**：
    - **适用场景**：网站没有目标语言的官方界面（如 GitHub、arXiv、MDN、npm、技术文档站、英文 SaaS 后台）。
@@ -118,4 +118,4 @@ manifest_url: https://meteor.jikedongfeng.top/skills/manifest.json
 2. 核对 JSON 语法严格合法（无注释、无尾随逗号），`blacklist` 模式 `skip` 非空、`whitelist` 模式 `only` 非空。
 3. 把生成的完整 JSON 保存为 `<id>-v<version>.json`（或直接输出纯 JSON 代码块），提示用户：
    - 打开「流星翻译 → 右上角 ⚙ 设置 → 社区 → **导入 JSON**」即可立即生效；
-   - 测试满意后，点击该包右侧的 **「发布」** 即可分享给社区所有用户。
+   - 测试满意后，前往官网创作者中心 `https://meteor.jikedongfeng.top/creator.html` 使用 Google 登录并导入发布即可分享给社区所有用户。

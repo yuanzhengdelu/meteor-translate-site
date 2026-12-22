@@ -78,29 +78,16 @@
       <span id="tGoogleBtn">使用 Google 账号继续</span>
     </button>
 
-    <div class="divider" id="tOr">或使用邮箱登录 / 自动注册</div>
-
-    <form id="emailForm" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="grid2">
       <div class="field">
-        <label for="inEmail" id="tEmailLbl">邮箱</label>
-        <input id="inEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="inName" id="tNameLbl">创作者昵称（可选）</label>
+        <input id="inName" type="text" maxlength="40" placeholder="显示在社区卡片上">
       </div>
       <div class="field">
-        <label for="inPass" id="tPassLbl">密码（至少 6 位，未注册将自动建号）</label>
-        <input id="inPass" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••">
+        <label for="inInvite" id="tInviteLbl">邀请码（可选，提权）</label>
+        <input id="inInvite" type="text" maxlength="48" placeholder="MT001-XXXX 或好友码">
       </div>
-      <div class="grid2">
-        <div class="field">
-          <label for="inName" id="tNameLbl">创作者昵称（可选）</label>
-          <input id="inName" type="text" maxlength="40" placeholder="显示在社区卡片上">
-        </div>
-        <div class="field">
-          <label for="inInvite" id="tInviteLbl">邀请码（可选，提权）</label>
-          <input id="inInvite" type="text" maxlength="48" placeholder="MT001-XXXX 或好友码">
-        </div>
-      </div>
-      <button type="submit" class="submit-btn" id="btnSubmit">邮箱登录 / 注册</button>
-    </form>
+    </div>
   </div>
 </main>
 
@@ -124,14 +111,10 @@ if (!isZh) {
   document.getElementById('navCreator').textContent = 'Creator Studio';
   document.getElementById('backHome').textContent = 'Home';
   document.getElementById('tTitle').textContent = 'Creator Studio Sign In';
-  document.getElementById('tSub').textContent = 'Core web translation needs no account. Sign in to publish rule/glossary packs, redeem invites, or report issues.';
+  document.getElementById('tSub').textContent = 'Core web translation needs no account. Sign in with Google to publish rule/glossary packs, redeem invites, or report issues.';
   document.getElementById('tGoogleBtn').textContent = 'Continue with Google';
-  document.getElementById('tOr').textContent = 'or sign in / register with email';
-  document.getElementById('tEmailLbl').textContent = 'Email';
-  document.getElementById('tPassLbl').textContent = 'Password (min 6 chars; auto-registers if new)';
   document.getElementById('tNameLbl').textContent = 'Display Name (optional)';
   document.getElementById('tInviteLbl').textContent = 'Invite Code (optional)';
-  document.getElementById('btnSubmit').textContent = 'Sign In / Register';
 }
 
 function showErr(msg) {
@@ -198,29 +181,6 @@ document.getElementById('btnGoogle').onclick = async () => {
   location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
 };
 
-document.getElementById('emailForm').onsubmit = async e => {
-  e.preventDefault();
-  showErr('');
-  const btn = document.getElementById('btnSubmit');
-  btn.disabled = true;
-  showStatus(isZh ? '正在登录…' : 'Signing in…');
-  try {
-    const data = await postApi({
-      action: 'auth_email',
-      email: document.getElementById('inEmail').value.trim(),
-      password: document.getElementById('inPass').value,
-      display_name: document.getElementById('inName').value.trim(),
-      invite_code: document.getElementById('inInvite').value.trim(),
-    });
-    finishLogin(data, nextParam);
-  } catch (err) {
-    showStatus('');
-    showErr(err?.message || 'Sign-in failed');
-  } finally {
-    btn.disabled = false;
-  }
-};
-
 (async function handleGoogleCallback() {
   if (!location.hash || location.hash.length < 2) return;
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -244,7 +204,6 @@ document.getElementById('emailForm').onsubmit = async e => {
   }
 
   document.getElementById('btnGoogle').disabled = true;
-  document.getElementById('btnSubmit').disabled = true;
   showStatus(isZh ? '正在验证 Google 身份并进入创作者中心…' : 'Verifying Google sign-in…');
   try {
     const data = await postApi({
@@ -260,7 +219,6 @@ document.getElementById('emailForm').onsubmit = async e => {
     showErr(err?.message || 'Google sign-in failed');
   } finally {
     document.getElementById('btnGoogle').disabled = false;
-    document.getElementById('btnSubmit').disabled = false;
   }
 })();
 </script>
