@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.3",
-  "updatedAt": "2026-12-08",
+  "version": "2026.12.4",
+  "updatedAt": "2026-12-24",
   "rules": [
     {
       "id": "gemini",
@@ -84,10 +84,11 @@
       "id": "reddit",
       "match": "reddit.com",
       "name": "Reddit",
-      "version": "1.0",
-      "updatedAt": "2026-12-06",
-      "desc": "只翻译帖子标题、正文和评论，用户名、版块名不翻",
-      "only": ["shreddit-post [slot=\"title\"]", "shreddit-post [slot=\"text-body\"]", "shreddit-comment [slot=\"comment\"]", ".thing a.title", ".thing .md"]
+      "version": "1.1",
+      "updatedAt": "2026-12-24",
+      "desc": "整页翻译，仅跳过用户名（保留发帖人/评论者/广告主用户名原文）",
+      "only": [],
+      "skip": ["[slot=\"authorName\"]", "a.advertiser-name", ".thing .tagline a.author"]
     },
     {
       "id": "amazon",
